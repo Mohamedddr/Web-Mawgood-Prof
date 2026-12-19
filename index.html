@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mawgood Prof | نظام حضور المحاضرات بالبلوتوث</title>
+<meta name="description" content="Mawgood Prof — نظام حضور المحاضرات بالبلوتوث لأعضاء هيئة التدريس والطلاب. تحضير من غير إنترنت، تقارير PDF وExcel، تطبيقات أندرويد وويندوز وآيفون.">
+<link rel="canonical" href="https://mohamedddr.github.io/mawgood-prof/">
+<meta property="og:type" content="website"><meta property="og:title" content="Mawgood Prof — حضور المحاضرات بالبلوتوث">
+<meta property="og:description" content="Mawgood Prof — نظام حضور المحاضرات بالبلوتوث لأعضاء هيئة التدريس والطلاب. تحضير من غير إنترنت، تقارير PDF وExcel، تطبيقات أندرويد وويندوز وآيفون."><meta property="og:url" content="https://mohamedddr.github.io/mawgood-prof/"><meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0a8f7d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mawgood Prof","applicationCategory":"EducationalApplication","operatingSystem":"Android, Windows, iOS","description":"Mawgood Prof — نظام حضور المحاضرات بالبلوتوث لأعضاء هيئة التدريس والطلاب. تحضير من غير إنترنت، تقارير PDF وExcel، تطبيقات أندرويد وويندوز وآيفون.","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: one column of bands; hero pairs headline with a radar sweep that fills a hall with dots. */
+:root{
+  --bg:#f3f7f6;--surface:#ffffff;--ink:#0c1d26;--mut:#4d6470;--line:#d6e2e0;
+  --brand:#0a8f7d;--brand-ink:#ffffff;--ping:#d98200;--soft:#e4f2ef;--deep:#0c1d26;--deep-ink:#e8f3f1;
+  --f-head:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#08141b;--surface:#0f212b;--ink:#e8f3f1;--mut:#97b0ba;--line:#1d3743;--brand:#2fd0b8;--brand-ink:#06201b;--ping:#ffb02e;--soft:#0f2a30;--deep:#050d12;--deep-ink:#e8f3f1;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#08141b;--surface:#0f212b;--ink:#e8f3f1;--mut:#97b0ba;--line:#1d3743;--brand:#2fd0b8;--brand-ink:#06201b;--ping:#ffb02e;--soft:#0f2a30;--deep:#050d12;--deep-ink:#e8f3f1;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:700}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.mut{color:var(--mut)}
+.eyebrow{font-family:var(--f-head);font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--brand);text-transform:uppercase}
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bar{display:flex;align-items:center;gap:14px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:1.1rem;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:50%;border:2px solid var(--brand);position:relative;display:inline-block}
+.logo i::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--ping)}
+nav.links{display:flex;gap:18px;margin-inline-start:auto}
+nav.links a{text-decoration:none;color:var(--mut);font-weight:500;font-size:.95rem}
+nav.links a:hover{color:var(--ink)}
+.ctrl{display:flex;gap:8px;margin-inline-start:12px}
+button,.btn{font:inherit;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;border:1px solid transparent;text-decoration:none;font-weight:600;font-family:var(--f-head);font-size:1rem}
+.btn.pri{background:var(--brand);color:var(--brand-ink)}
+.btn.sec{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+:focus-visible{outline:3px solid var(--ping);outline-offset:2px}
+@media(max-width:820px){nav.links{display:none}.ctrl{margin-inline-start:auto}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:56px 48px}
+.hero p.lead{font-size:1.15rem;color:var(--mut);margin-top:18px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.note{margin-top:14px;font-size:.9rem;color:var(--mut)}
+.radar{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin-inline:auto;min-width:0}
+.radar svg{width:100%;height:100%;display:block}
+.sweep{transform-origin:200px 200px;animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot{fill:var(--ping);animation:pulse 5s ease-out infinite}
+@keyframes pulse{0%,8%{opacity:0;r:2}14%{opacity:1;r:6}100%{opacity:.35;r:4}}
+.readout{position:absolute;inset-inline-start:50%;bottom:-6px;transform:translateX(-50%);background:var(--deep);color:var(--deep-ink);border-radius:12px;padding:8px 16px;font-family:var(--f-head);font-size:.9rem;white-space:nowrap}
+[dir="rtl"] .readout{transform:translateX(50%)}
+.readout b{color:var(--ping);font-size:1.15rem;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-block:36px}.radar{max-width:340px}}
+/* numbers */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding-block:26px;gap:16px}
+.facts div{min-width:0}
+.facts b{display:block;font-family:var(--f-head);font-size:1.9rem;color:var(--brand);font-variant-numeric:tabular-nums}
+.facts span{color:var(--mut);font-size:.92rem}
+@media(max-width:700px){.facts{grid-template-columns:1fr 1fr}}
+/* sections */
+section.band{padding-block:64px}
+.head{max-width:40em;margin-bottom:32px;display:grid;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.card h3{margin-bottom:6px}
+.card p{color:var(--mut);font-size:.96rem}
+.ico{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin-bottom:12px;font-family:var(--f-head);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{border-top:3px solid var(--brand);padding-top:14px;counter-increment:s;min-width:0}
+.step h3::before{content:counter(s)". ";color:var(--brand)}
+.step p{color:var(--mut);margin-top:6px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.modes{grid-template-columns:1fr}}
+.mode{border-radius:18px;padding:24px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.mode.alt{background:var(--deep);color:var(--deep-ink);border-color:var(--deep)}
+.mode.alt p,.mode.alt li{color:#b9d0d6}
+.mode ul{margin:12px 0 0;padding-inline-start:20px;color:var(--mut)}
+.mode .tag{font-family:var(--f-head);font-size:.8rem;color:var(--ping);font-weight:600}
+/* downloads */
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.dl .card{display:flex;flex-direction:column;gap:12px}
+.dl .card .btn{margin-top:auto}
+.os{font-family:var(--f-head);font-size:.8rem;color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 14px}
+.tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.panel ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;font-family:var(--f-head);font-size:1rem}
+details p{color:var(--mut);padding-bottom:14px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.price .card.main{border:2px solid var(--brand)}
+.price ul{margin:12px 0 0;padding-inline-start:20px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding-block:32px 40px;margin-top:24px;color:var(--mut);font-size:.92rem;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){.sweep,.dot{animation:none}.dot{opacity:.9}html{scroll-behavior:auto}}
+</style>
+</head><body><header class="top"><div class="wrap bar">
+  <a class="logo" href="#top"><i></i><span>Mawgood Prof</span></a>
+  <nav class="links">
+    <a href="#features" data-k="n_feat">المميزات</a><a href="#how" data-k="n_how">إزاي بيشتغل</a><a href="#modes" data-k="n_modes">طريقتين للبث</a><a href="#download" data-k="n_dl">التحميل</a><a href="#faq" data-k="n_faq">أسئلة شائعة</a>
+  </nav>
+  <div class="ctrl"><button class="chip" id="lang" type="button">English</button><button class="chip" id="theme" type="button" aria-label="theme">◐</button></div>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow" data-k="eyebrow">حضور المحاضرات بالبلوتوث</p>
+      <h1 data-k="h1" style="margin-top:10px">خد الحضور في دقايق، من غير نت ومن غير ورقة</h1>
+      <p class="lead" data-k="lead">الطالب بيفتح تطبيق موجود، والبروفيسور بيشوف مين في القاعة لحظة بلحظة. التقارير والنسب جاهزة PDF وExcel.</p>
+      <div class="cta"><a class="btn pri" href="#download" data-k="cta1">حمّل التطبيق</a><a class="btn sec" href="#how" data-k="cta2">شوف إزاي بيشتغل</a></div>
+      <p class="note" data-k="note">الحضور والتقارير والنسخ الاحتياطي الأساسي مجانية على طول.</p>
+    </div>
+    <div class="radar" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--brand)" stop-opacity="0"></stop><stop offset="1" stop-color="var(--brand)" stop-opacity=".55"></stop></linearGradient></defs>
+        <g fill="none" stroke="var(--line)" stroke-width="1.5"><circle cx="200" cy="200" r="190"></circle><circle cx="200" cy="200" r="140"></circle><circle cx="200" cy="200" r="90"></circle><circle cx="200" cy="200" r="40"></circle><path d="M10 200H390M200 10V390"></path></g>
+        <g class="sweep"><path d="M200 200 L200 10 A190 190 0 0 1 335 65 Z" fill="url(#sw)"></path><path d="M200 200 L200 10" stroke="var(--brand)" stroke-width="2"></path></g>
+        <circle cx="200" cy="200" r="9" fill="var(--brand)"></circle>
+        <g id="dots"><circle class="dot" cx="183.1" cy="287.9" r="4" style="animation-delay:2.65s"></circle><circle class="dot" cx="147.6" cy="116.2" r="4" style="animation-delay:4.56s"></circle><circle class="dot" cx="273.9" cy="288.7" r="4" style="animation-delay:1.95s"></circle><circle class="dot" cx="111.7" cy="310.1" r="4" style="animation-delay:3.04s"></circle><circle class="dot" cx="255.5" cy="269.5" r="4" style="animation-delay:1.96s"></circle><circle class="dot" cx="89.8" cy="99.0" r="4" style="animation-delay:4.34s"></circle><circle class="dot" cx="257.7" cy="193.2" r="4" style="animation-delay:1.16s"></circle><circle class="dot" cx="305.2" cy="164.7" r="4" style="animation-delay:0.99s"></circle><circle class="dot" cx="221.3" cy="175.9" r="4" style="animation-delay:0.58s"></circle><circle class="dot" cx="159.9" cy="203.9" r="4" style="animation-delay:3.67s"></circle><circle class="dot" cx="144.9" cy="234.2" r="4" style="animation-delay:3.31s"></circle><circle class="dot" cx="225.4" cy="310.6" r="4" style="animation-delay:2.32s"></circle><circle class="dot" cx="241.9" cy="331.2" r="4" style="animation-delay:2.25s"></circle><circle class="dot" cx="300.0" cy="87.1" r="4" style="animation-delay:0.58s"></circle><circle class="dot" cx="343.3" cy="198.4" r="4" style="animation-delay:1.24s"></circle><circle class="dot" cx="102.1" cy="223.0" r="4" style="animation-delay:3.57s"></circle><circle class="dot" cx="126.3" cy="107.0" r="4" style="animation-delay:4.47s"></circle><circle class="dot" cx="36.9" cy="146.0" r="4" style="animation-delay:4.00s"></circle><circle class="dot" cx="98.6" cy="120.9" r="4" style="animation-delay:4.28s"></circle><circle class="dot" cx="348.3" cy="280.0" r="4" style="animation-delay:1.64s"></circle><circle class="dot" cx="227.4" cy="295.1" r="4" style="animation-delay:2.28s"></circle><circle class="dot" cx="318.1" cy="170.1" r="4" style="animation-delay:1.05s"></circle><circle class="dot" cx="149.8" cy="198.5" r="4" style="animation-delay:3.77s"></circle><circle class="dot" cx="165.2" cy="319.7" r="4" style="animation-delay:2.73s"></circle><circle class="dot" cx="284.4" cy="100.5" r="4" style="animation-delay:0.56s"></circle><circle class="dot" cx="196.4" cy="313.8" r="4" style="animation-delay:2.53s"></circle><circle class="dot" cx="285.1" cy="322.3" r="4" style="animation-delay:2.02s"></circle><circle class="dot" cx="166.2" cy="157.5" r="4" style="animation-delay:4.47s"></circle><circle class="dot" cx="142.9" cy="106.6" r="4" style="animation-delay:4.56s"></circle><circle class="dot" cx="254.5" cy="247.0" r="4" style="animation-delay:1.82s"></circle><circle class="dot" cx="139.1" cy="129.1" r="4" style="animation-delay:4.44s"></circle><circle class="dot" cx="280.8" cy="232.5" r="4" style="animation-delay:1.55s"></circle><circle class="dot" cx="106.6" cy="195.0" r="4" style="animation-delay:3.79s"></circle><circle class="dot" cx="265.2" cy="332.8" r="4" style="animation-delay:2.14s"></circle><circle class="dot" cx="220.1" cy="105.5" r="4" style="animation-delay:0.17s"></circle><circle class="dot" cx="146.7" cy="99.6" r="4" style="animation-delay:4.61s"></circle><circle class="dot" cx="103.7" cy="132.5" r="4" style="animation-delay:4.24s"></circle><circle class="dot" cx="219.8" cy="232.5" r="4" style="animation-delay:2.07s"></circle><circle class="dot" cx="230.0" cy="187.7" r="4" style="animation-delay:0.94s"></circle><circle class="dot" cx="206.5" cy="252.2" r="4" style="animation-delay:2.40s"></circle><circle class="dot" cx="91.0" cy="176.6" r="4" style="animation-delay:3.92s"></circle><circle class="dot" cx="167.9" cy="161.9" r="4" style="animation-delay:4.44s"></circle></g>
+      </svg>
+      <div class="readout"><b id="cnt">5</b> <span data-k="readout">طالب حضر</span></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>20–400</b><span data-k="f1">طالب في القاعة الواحدة</span></div>
+    <div><b>~5</b><span data-k="f2">دقايق لتحضير القاعة كلها</span></div>
+    <div><b>0</b><span data-k="f3">إنترنت مطلوب للتحضير الأساسي</span></div>
+    <div><b>12 s</b><span data-k="f4">عمر كود الإثبات في وضع البث</span></div>
+  </div>
+</div>
+
+<section class="band" id="features"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-k="n_feat">المميزات</p><h2 data-k="feat_h">كل اللي يحتاجه البروفيسور في مكان واحد</h2></div>
+  <div class="grid" id="featGrid"><div class="card"><div class="ico">📡</div><h3>يشتغل أوفلاين</h3><p>التحضير الأساسي بالبلوتوث بين الموبايلين. مفيش سيرفر في النص ومفيش اعتماد على الشبكة.</p></div><div class="card"><div class="ico">📋</div><h3>مواد وقوايم طلبة</h3><p>نظّم شغلك جامعة ← مادة ← محاضرة، واستورد قايمة الطلبة من Excel (الرقم + الاسم).</p></div><div class="card"><div class="ico">📄</div><h3>تقارير PDF وExcel</h3><p>نسبة حضور كل طالب وترتيبهم من الأعلى للأقل، وتبعتها لجروب المادة بضغطة.</p></div><div class="card"><div class="ico">🔁</div><h3>جولات تأكيد</h3><p>تحضّر مرتين أو أكتر في نفس المحاضرة بكود جديد، وتعتمد اللي أكد كل الجولات أو أي جولة.</p></div><div class="card"><div class="ico">✉️</div><h3>أعذار أونلاين</h3><p>الطالب يبعت العذر ومعاه المستند، والبروفيسور يقبل أو يرفض ويكتب ملاحظة.</p></div><div class="card"><div class="ico">⭐</div><h3>بونص وخصم</h3><p>درجة بونص أو خصم بضغطة، والطالب بيشوف النجمة ويوصله إشعار.</p></div><div class="card"><div class="ico">🗳️</div><h3>استبيانات</h3><p>ابعت استبيان للحاضرين أو للمادة كلها وشوف مين جاوب.</p></div><div class="card"><div class="ico">☁️</div><h3>نسخ احتياطي تلقائي</h3><p>نسخة احتياطية كل 12 ساعة لما يكون فيه نت، واسترجاع على أي جهاز جديد.</p></div></div>
+</div></section>
+
+<section class="band" id="how" style="background:var(--soft)"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-k="n_how">إزاي بيشتغل</p><h2 data-k="how_h">ثلاث خطوات</h2></div>
+  <div class="steps" id="steps"><div class="step"><h3>البروفيسور يبدأ المحاضرة</h3><p>يختار المادة وطريقة التحضير، والتطبيق بيطلّع كود يكتبه على السبورة.</p></div><div class="step"><h3>الطالب يدخل الكود</h3><p>بيفتح Mawgood، يكتب رقمه الجامعي والكود، والإشارة تتبعت للبروفيسور.</p></div><div class="step"><h3>الحضور يظهر فورًا</h3><p>القايمة بتتحدّث على موبايل البروفيسور. اللي ما اتلقطش يتحضّر يدوي، وبعدها التقرير.</p></div></div>
+</div></section>
+
+<section class="band" id="modes"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-k="n_modes">طريقتين للبث</p><h2 data-k="modes_h">اختار الطريقة على حسب حجم القاعة</h2><p class="mut" data-k="modes_p">التطبيق بيقترح الطريقة وبيفتكر اختيارك لكل مادة.</p></div>
+  <div class="modes">
+    <div class="mode"><p class="tag" data-k="m1_tag">بث من الطلبة</p><h3 data-k="m1_h" style="margin-top:4px">الأنسب للقاعات الصغيرة والمتوسطة</h3><p class="mut" data-k="m1_p" style="margin-top:8px">كل طالب بيبث إشارته والبروفيسور بيلقطها. من غير نت خالص.</p><ul id="m1_l"><li>كود من 4 أرقام يتكتب على السبورة</li><li>يشتغل تمامًا أوفلاين</li><li>مناسب لحد حوالي 80 طالب</li></ul></div>
+    <div class="mode alt"><p class="tag" data-k="m2_tag">بث من البروفيسور</p><h3 data-k="m2_h" style="margin-top:4px">للقاعات الكبيرة والمدرجات</h3><p data-k="m2_p" style="margin-top:8px">البروفيسور بيبث إشارة بتتغير كل 12 ثانية، والطلبة بيلتقطوها ويعيدوا بثها على مسافات قريبة.</p><ul id="m2_l"><li>إثبات الحضور بيتأكد من السيرفر لما الطالب يتصل بالنت</li><li>البروفيسور يحدد أقصى عدد قفزات للإشارة</li><li>الحضور المتأخر بيتعلّم بشكل محايد</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="download" style="background:var(--soft)"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-k="n_dl">التحميل</p><h2 data-k="dl_h">حمّل التطبيق</h2><p class="mut" data-k="dl_p">أندرويد وويندوز وآيفون. التثبيت بياخد دقيقة.</p></div>
+  <div class="dl" id="dlGrid"><div class="card"><span class="os">أندرويد · للبروفيسور</span><h3>Radar Prof</h3><p>ملف APK للتثبيت المباشر.</p><a class="btn sec" aria-disabled="true" role="link">قريبًا</a></div><div class="card"><span class="os">أندرويد · للطالب</span><h3>Mawgood</h3><p>ملف APK للتثبيت المباشر.</p><a class="btn sec" aria-disabled="true" role="link">قريبًا</a></div><div class="card"><span class="os">ويندوز · للبروفيسور</span><h3>Radar Prof</h3><p>للتقارير والإدارة على اللابتوب.</p><a class="btn sec" aria-disabled="true" role="link">قريبًا</a></div><div class="card"><span class="os">آيفون · طالب وبروفيسور</span><h3>Mawgood Prof</h3><p>تطبيق واحد بيسألك في أول مرة: طالب ولا بروفيسور.</p><a class="btn sec" aria-disabled="true" role="link">قريبًا</a></div></div>
+  <div class="tabs" role="tablist" id="tabs"><button class="chip" role="tab" type="button" data-t="a" aria-selected="true">أندرويد</button><button class="chip" role="tab" type="button" data-t="w" aria-selected="false">ويندوز</button><button class="chip" role="tab" type="button" data-t="i" aria-selected="false">آيفون</button></div>
+  <div class="panel" id="panel"><ol><li>نزّل ملف APK من زرار التحميل فوق.</li><li>افتح الملف. لو الموبايل سأل، اسمح بالتثبيت من المتصفح أو من تطبيق الملفات.</li><li>لو ظهرت رسالة من Play Protect، اختار تثبيت على أي حال.</li><li>افتح التطبيق، اختار اللغة، واسمح بالبلوتوث والإشعارات لما يطلبها.</li></ol></div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-k="n_price">الأسعار</p><h2 data-k="price_h">الأساسيات مجانية</h2></div>
+  <div class="price">
+    <div class="card main"><h3 data-k="p1_h">مجاني</h3><p data-k="p1_p" style="margin-top:6px">للتحضير اليومي من غير أي قيود.</p><ul id="p1_l"><li>التحضير بالبلوتوث (الطريقتين)</li><li>تقارير PDF وExcel</li><li>نسخ احتياطي واسترجاع</li><li>جولات التأكيد</li></ul></div>
+    <div class="card"><h3 data-k="p2_h">Pro</h3><p data-k="p2_p" style="margin-top:6px">مميزات إضافية للمحترفين. التفاصيل والأسعار قريبًا.</p><ul id="p2_l"><li>مميزات متقدمة على الحساب</li><li>دعم مباشر</li><li>سعر بيراعي المقدرة الشرائية</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap" style="max-width:820px">
+  <div class="head"><p class="eyebrow" data-k="n_faq">أسئلة شائعة</p><h2 data-k="faq_h">أسئلة شائعة</h2></div>
+  <div id="faqList"><details><summary>محتاج إنترنت؟</summary><p>لا. التحضير بطريقة بث من الطلبة بيشتغل بالكامل من غير نت. النت مفيد للنسخ الاحتياطي والأعذار وإثبات طريقة بث من البروفيسور.</p></details><details><summary>لو طالب سلّم موبايله لصاحبه يحضّر عنه؟</summary><p>في طريقة بث من البروفيسور الإثبات مربوط بكود بيتغير كل 12 ثانية وبيتأكد من السيرفر. وتقدر تشوف الحضور اليدوي والمتأخر في التقرير.</p></details><details><summary>الآيفون شغال؟</summary><p>آه، بتطبيق واحد اسمه Mawgood Prof. على الآيفون البث بيشتغل والتطبيق مفتوح.</p></details><details><summary>بياناتي فين؟</summary><p>الحضور محفوظ على موبايل البروفيسور. السيرفر بيحفظ نسخة احتياطية لو سجلت حساب، وتقدر تمسح حسابك من التطبيق.</p></details><details><summary>الطالب لازم يعمل حساب؟</summary><p>لا. الطالب بيكتب رقمه الجامعي. الحساب اختياري ومطلوب بس لبعض الخدمات أونلاين.</p></details></div>
+</div></section>
+</main>
+
+<div class="wrap"><footer>
+  <span>© <span id="year">2026</span> <span id="company">Mawgood Prof</span></span>
+  <span data-k="foot">مصمم للمحاضرات الجامعية في مصر وأفريقيا.</span>
+</footer></div>
+
+
+
+<script>
+/* ===== إعدادات تتغير مرة واحدة ===== */
+var COMPANY = "Mawgood Prof";            // اسم الشركة
+var DOWNLOADS = {                      // روابط التحميل العامة (فاضية = "قريبا")
+  prof_android: "",                    // Radar Prof .apk
+  student_android: "",                 // Mawgood .apk
+  prof_windows: "",                    // radar-prof-windows.zip
+  iphone: ""                           // TestFlight / App Store
+};
+
+var T={
+ar:{
+n_feat:"المميزات",n_how:"إزاي بيشتغل",n_modes:"طريقتين للبث",n_dl:"التحميل",n_faq:"أسئلة شائعة",n_price:"الأسعار",
+eyebrow:"حضور المحاضرات بالبلوتوث",
+h1:"خد الحضور في دقايق، من غير نت ومن غير ورقة",
+lead:"الطالب بيفتح تطبيق موجود، والبروفيسور بيشوف مين في القاعة لحظة بلحظة. التقارير والنسب جاهزة PDF وExcel.",
+cta1:"حمّل التطبيق",cta2:"شوف إزاي بيشتغل",
+note:"الحضور والتقارير والنسخ الاحتياطي الأساسي مجانية على طول.",
+readout:"طالب حضر",
+f1:"طالب في القاعة الواحدة",f2:"دقايق لتحضير القاعة كلها",f3:"إنترنت مطلوب للتحضير الأساسي",f4:"عمر كود الإثبات في وضع البث",
+feat_h:"كل اللي يحتاجه البروفيسور في مكان واحد",
+feats:[
+["📡","يشتغل أوفلاين","التحضير الأساسي بالبلوتوث بين الموبايلين. مفيش سيرفر في النص ومفيش اعتماد على الشبكة."],
+["📋","مواد وقوايم طلبة","نظّم شغلك جامعة ← مادة ← محاضرة، واستورد قايمة الطلبة من Excel (الرقم + الاسم)."],
+["📄","تقارير PDF وExcel","نسبة حضور كل طالب وترتيبهم من الأعلى للأقل، وتبعتها لجروب المادة بضغطة."],
+["🔁","جولات تأكيد","تحضّر مرتين أو أكتر في نفس المحاضرة بكود جديد، وتعتمد اللي أكد كل الجولات أو أي جولة."],
+["✉️","أعذار أونلاين","الطالب يبعت العذر ومعاه المستند، والبروفيسور يقبل أو يرفض ويكتب ملاحظة."],
+["⭐","بونص وخصم","درجة بونص أو خصم بضغطة، والطالب بيشوف النجمة ويوصله إشعار."],
+["🗳️","استبيانات","ابعت استبيان للحاضرين أو للمادة كلها وشوف مين جاوب."],
+["☁️","نسخ احتياطي تلقائي","نسخة احتياطية كل 12 ساعة لما يكون فيه نت، واسترجاع على أي جهاز جديد."]],
+how_h:"ثلاث خطوات",
+steps:[
+["البروفيسور يبدأ المحاضرة","يختار المادة وطريقة التحضير، والتطبيق بيطلّع كود يكتبه على السبورة."],
+["الطالب يدخل الكود","بيفتح Mawgood، يكتب رقمه الجامعي والكود، والإشارة تتبعت للبروفيسور."],
+["الحضور يظهر فورًا","القايمة بتتحدّث على موبايل البروفيسور. اللي ما اتلقطش يتحضّر يدوي، وبعدها التقرير."]],
+modes_h:"اختار الطريقة على حسب حجم القاعة",
+modes_p:"التطبيق بيقترح الطريقة وبيفتكر اختيارك لكل مادة.",
+m1_tag:"بث من الطلبة",m1_h:"الأنسب للقاعات الصغيرة والمتوسطة",
+m1_p:"كل طالب بيبث إشارته والبروفيسور بيلقطها. من غير نت خالص.",
+m1:["كود من 4 أرقام يتكتب على السبورة","يشتغل تمامًا أوفلاين","مناسب لحد حوالي 80 طالب"],
+m2_tag:"بث من البروفيسور",m2_h:"للقاعات الكبيرة والمدرجات",
+m2_p:"البروفيسور بيبث إشارة بتتغير كل 12 ثانية، والطلبة بيلتقطوها ويعيدوا بثها على مسافات قريبة.",
+m2:["إثبات الحضور بيتأكد من السيرفر لما الطالب يتصل بالنت","البروفيسور يحدد أقصى عدد قفزات للإشارة","الحضور المتأخر بيتعلّم بشكل محايد"],
+dl_h:"حمّل التطبيق",dl_p:"أندرويد وويندوز وآيفون. التثبيت بياخد دقيقة.",
+soon:"قريبًا",get:"تحميل",
+dls:[
+["prof_android","Radar Prof","أندرويد · للبروفيسور","ملف APK للتثبيت المباشر."],
+["student_android","Mawgood","أندرويد · للطالب","ملف APK للتثبيت المباشر."],
+["prof_windows","Radar Prof","ويندوز · للبروفيسور","للتقارير والإدارة على اللابتوب."],
+["iphone","Mawgood Prof","آيفون · طالب وبروفيسور","تطبيق واحد بيسألك في أول مرة: طالب ولا بروفيسور."]],
+tabs:[["a","أندرويد"],["w","ويندوز"],["i","آيفون"]],
+inst:{
+a:["نزّل ملف APK من زرار التحميل فوق.","افتح الملف. لو الموبايل سأل، اسمح بالتثبيت من المتصفح أو من تطبيق الملفات.","لو ظهرت رسالة من Play Protect، اختار تثبيت على أي حال.","افتح التطبيق، اختار اللغة، واسمح بالبلوتوث والإشعارات لما يطلبها."],
+w:["نزّل ملف ZIP وفك الضغط في أي فولدر.","شغّل ملف التطبيق من جوه الفولدر.","لو ظهرت رسالة SmartScreen، دوس More info ثم Run anyway.","سجّل دخول بحسابك علشان النسخ الاحتياطي والمزامنة."],
+i:["تطبيق الآيفون بيتنزّل من TestFlight أو App Store أول ما يتنشر. الرابط هيظهر في كارت الآيفون فوق.","افتحه واختار طالب أو بروفيسور. تقدر تغيّره بعدين من الإعدادات.","على الآيفون البث بيشتغل والتطبيق مفتوح قدامك. الأندرويد بيكمل في الخلفية."]},
+price_h:"الأساسيات مجانية",
+p1_h:"مجاني",p1_p:"للتحضير اليومي من غير أي قيود.",
+p1:["التحضير بالبلوتوث (الطريقتين)","تقارير PDF وExcel","نسخ احتياطي واسترجاع","جولات التأكيد"],
+p2_h:"Pro",p2_p:"مميزات إضافية للمحترفين. التفاصيل والأسعار قريبًا.",
+p2:["مميزات متقدمة على الحساب","دعم مباشر","سعر بيراعي المقدرة الشرائية"],
+faq_h:"أسئلة شائعة",
+faq:[
+["محتاج إنترنت؟","لا. التحضير بطريقة بث من الطلبة بيشتغل بالكامل من غير نت. النت مفيد للنسخ الاحتياطي والأعذار وإثبات طريقة بث من البروفيسور."],
+["لو طالب سلّم موبايله لصاحبه يحضّر عنه؟","في طريقة بث من البروفيسور الإثبات مربوط بكود بيتغير كل 12 ثانية وبيتأكد من السيرفر. وتقدر تشوف الحضور اليدوي والمتأخر في التقرير."],
+["الآيفون شغال؟","آه، بتطبيق واحد اسمه Mawgood Prof. على الآيفون البث بيشتغل والتطبيق مفتوح."],
+["بياناتي فين؟","الحضور محفوظ على موبايل البروفيسور. السيرفر بيحفظ نسخة احتياطية لو سجلت حساب، وتقدر تمسح حسابك من التطبيق."],
+["الطالب لازم يعمل حساب؟","لا. الطالب بيكتب رقمه الجامعي. الحساب اختياري ومطلوب بس لبعض الخدمات أونلاين."]],
+foot:"مصمم للمحاضرات الجامعية في مصر وأفريقيا."
+},
+en:{
+n_feat:"Features",n_how:"How it works",n_modes:"Two broadcast modes",n_dl:"Download",n_faq:"FAQ",n_price:"Pricing",
+eyebrow:"Bluetooth lecture attendance",
+h1:"Take attendance in minutes. No internet, no paper.",
+lead:"Students open an app, and the professor sees who is in the hall as it happens. Attendance reports and percentages export to PDF and Excel.",
+cta1:"Download the app",cta2:"See how it works",
+note:"Attendance, reports and core backup stay free.",
+readout:"students present",
+f1:"students in a single hall",f2:"minutes to cover the whole hall",f3:"internet needed for core attendance",f4:"lifetime of a proof code in broadcast mode",
+feat_h:"Everything a professor needs, in one place",
+feats:[
+["📡","Works offline","Core attendance runs over Bluetooth between two phones. No server in the middle and no dependence on the network."],
+["📋","Subjects and rosters","Organise by university, subject and lecture, and import the student list from Excel (ID and name)."],
+["📄","PDF and Excel reports","Each student's attendance rate, ranked high to low, ready to share with the subject group."],
+["🔁","Confirmation rounds","Take attendance again in the same lecture with a new code, then approve students who confirmed every round or any round."],
+["✉️","Online excuses","Students send an excuse with its document; the professor accepts or rejects with a note."],
+["⭐","Bonus and deduction","Give a bonus or deduction in one tap. The student sees a star and gets a notification."],
+["🗳️","Surveys","Send a survey to attendees or the whole subject and see who answered."],
+["☁️","Automatic backup","A backup every 12 hours when online, and restore on any new device."]],
+how_h:"Three steps",
+steps:[
+["The professor starts the lecture","Pick the subject and the mode. The app shows a code to write on the board."],
+["Students enter the code","They open Mawgood, type their university ID and the code, and the signal reaches the professor."],
+["Attendance appears instantly","The list updates on the professor's phone. Anyone missed can be marked manually, then export the report."]],
+modes_h:"Pick the mode by hall size",
+modes_p:"The app suggests a mode and remembers your choice for each subject.",
+m1_tag:"Students broadcast",m1_h:"Best for small and medium halls",
+m1_p:"Each student broadcasts a signal and the professor picks it up. No internet at all.",
+m1:["A 4-digit code written on the board","Works fully offline","Suited to roughly 80 students"],
+m2_tag:"Professor broadcasts",m2_h:"For large halls and amphitheatres",
+m2_p:"The professor broadcasts a signal that changes every 12 seconds. Students pick it up and relay it a short distance.",
+m2:["Proof is verified by the server once the student is online","The professor sets the maximum number of relay hops","Late proofs are flagged neutrally"],
+dl_h:"Download the app",dl_p:"Android, Windows and iPhone. Installing takes about a minute.",
+soon:"Coming soon",get:"Download",
+dls:[
+["prof_android","Radar Prof","Android · for professors","APK for direct install."],
+["student_android","Mawgood","Android · for students","APK for direct install."],
+["prof_windows","Radar Prof","Windows · for professors","Reports and management on a laptop."],
+["iphone","Mawgood Prof","iPhone · students and professors","One app that asks on first launch: student or professor."]],
+tabs:[["a","Android"],["w","Windows"],["i","iPhone"]],
+inst:{
+a:["Download the APK with the button above.","Open the file. If the phone asks, allow installs from your browser or Files app.","If Play Protect warns you, choose Install anyway.","Open the app, pick a language and allow Bluetooth and notifications when asked."],
+w:["Download the ZIP and extract it to any folder.","Run the app from inside that folder.","If SmartScreen appears, click More info, then Run anyway.","Sign in with your account for backup and sync."],
+i:["The iPhone app installs from TestFlight or the App Store once it is published. The link will appear on the iPhone card above.","Open it and choose Student or Professor. You can change this later in Settings.","On iPhone, broadcasting works while the app is open on screen. Android continues in the background."]},
+price_h:"The essentials are free",
+p1_h:"Free",p1_p:"Daily attendance without limits.",
+p1:["Bluetooth attendance (both modes)","PDF and Excel reports","Backup and restore","Confirmation rounds"],
+p2_h:"Pro",p2_p:"Extra features for power users. Details and prices soon.",
+p2:["Advanced account features","Direct support","Pricing that respects local purchasing power"],
+faq_h:"Frequently asked",
+faq:[
+["Do I need internet?","No. Students-broadcast mode works entirely offline. Internet helps with backup, excuses and verifying proofs in professor-broadcast mode."],
+["What if a student lends their phone to a friend?","In professor-broadcast mode each proof is tied to a code that changes every 12 seconds and is verified by the server. Manual and late marks are visible in the report."],
+["Does it run on iPhone?","Yes, as one app called Mawgood Prof. On iPhone broadcasting works while the app is open."],
+["Where is my data?","Attendance is stored on the professor's phone. If you create an account the server keeps a backup, and you can delete your account from the app."],
+["Do students need an account?","No. Students type their university ID. An account is optional and only used for some online services."]],
+foot:"Built for university lectures in Egypt and Africa."
+}};
+
+var lang="ar",tab="a";
+try{lang=localStorage.getItem("rp_lang")||((navigator.language||"ar").slice(0,2)==="en"?"en":"ar")}catch(e){}
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+  var d=T[lang];
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-k]").forEach(function(e){var v=d[e.dataset.k];if(typeof v==="string")e.textContent=v});
+  $("lang").textContent=lang==="ar"?"English":"عربي";
+  $("featGrid").innerHTML=d.feats.map(function(f){return '<div class="card"><div class="ico">'+f[0]+'</div><h3>'+esc(f[1])+'</h3><p>'+esc(f[2])+'</p></div>'}).join("");
+  $("steps").innerHTML=d.steps.map(function(s){return '<div class="step"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>'}).join("");
+  $("m1_l").innerHTML=d.m1.map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  $("m2_l").innerHTML=d.m2.map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  $("p1_l").innerHTML=d.p1.map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  $("p2_l").innerHTML=d.p2.map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  $("dlGrid").innerHTML=d.dls.map(function(x){var u=DOWNLOADS[x[0]];
+    return '<div class="card"><span class="os">'+esc(x[2])+'</span><h3>'+esc(x[1])+'</h3><p>'+esc(x[3])+'</p>'+
+    (u?'<a class="btn pri" href="'+esc(u)+'" rel="noopener">'+esc(d.get)+'</a>':'<a class="btn sec" aria-disabled="true" role="link">'+esc(d.soon)+'</a>')+'</div>'}).join("");
+  $("tabs").innerHTML=d.tabs.map(function(t){return '<button class="chip" role="tab" type="button" data-t="'+t[0]+'" aria-selected="'+(t[0]===tab)+'">'+esc(t[1])+'</button>'}).join("");
+  $("panel").innerHTML="<ol>"+d.inst[tab].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>";
+  $("faqList").innerHTML=d.faq.map(function(f){return "<details><summary>"+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>"}).join("");
+  $("company").textContent=COMPANY;$("year").textContent=new Date().getFullYear();
+}
+$("lang").onclick=function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("rp_lang",lang)}catch(e){}render()};
+$("tabs").onclick=function(e){var t=e.target.dataset&&e.target.dataset.t;if(t){tab=t;render()}};
+$("theme").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+render();
+
+/* radar: dots placed as the sweep passes (angle-based delay) */
+(function(){
+  var g=$("dots"),n=42,html="",rnd=function(a){a=a+1;return function(){a=(a*9301+49297)%233280;return a/233280}}(7);
+  for(var i=0;i<n;i++){
+    var ang=rnd()*Math.PI*2,r=30+rnd()*150,x=200+Math.sin(ang)*r,y=200-Math.cos(ang)*r;
+    var delay=(ang/(Math.PI*2))*5;
+    html+='<circle class="dot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4" style="animation-delay:'+delay.toFixed(2)+'s"/>';
+  }
+  g.innerHTML=html;
+  var c=$("cnt"),k=0;
+  var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(reduce){c.textContent=n;return}
+  setInterval(function(){k=(k+1)%(n+1);c.textContent=k},5000/n);
+})();
+</script>
+</body></html>
