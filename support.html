@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدعم / Support | Mawgood Prof</title><link rel="canonical" href="https://mohamedddr.github.io/Mawgood-Prof/support.html">
+<style>
+/* Layout: one column of bands; hero pairs headline with a radar sweep that fills a hall with dots. */
+:root{
+  --bg:#f3f7f6;--surface:#ffffff;--ink:#0c1d26;--mut:#4d6470;--line:#d6e2e0;
+  --brand:#0a8f7d;--brand-ink:#ffffff;--ping:#d98200;--soft:#e4f2ef;--deep:#0c1d26;--deep-ink:#e8f3f1;
+  --f-head:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#08141b;--surface:#0f212b;--ink:#e8f3f1;--mut:#97b0ba;--line:#1d3743;--brand:#2fd0b8;--brand-ink:#06201b;--ping:#ffb02e;--soft:#0f2a30;--deep:#050d12;--deep-ink:#e8f3f1;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#08141b;--surface:#0f212b;--ink:#e8f3f1;--mut:#97b0ba;--line:#1d3743;--brand:#2fd0b8;--brand-ink:#06201b;--ping:#ffb02e;--soft:#0f2a30;--deep:#050d12;--deep-ink:#e8f3f1;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:700}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.mut{color:var(--mut)}
+.eyebrow{font-family:var(--f-head);font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--brand);text-transform:uppercase}
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bar{display:flex;align-items:center;gap:14px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:1.1rem;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:50%;border:2px solid var(--brand);position:relative;display:inline-block}
+.logo i::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--ping)}
+nav.links{display:flex;gap:18px;margin-inline-start:auto}
+nav.links a{text-decoration:none;color:var(--mut);font-weight:500;font-size:.95rem}
+nav.links a:hover{color:var(--ink)}
+.ctrl{display:flex;gap:8px;margin-inline-start:12px}
+button,.btn{font:inherit;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;border:1px solid transparent;text-decoration:none;font-weight:600;font-family:var(--f-head);font-size:1rem}
+.btn.pri{background:var(--brand);color:var(--brand-ink)}
+.btn.sec{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+:focus-visible{outline:3px solid var(--ping);outline-offset:2px}
+@media(max-width:820px){nav.links{display:none}.ctrl{margin-inline-start:auto}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:56px 48px}
+.hero p.lead{font-size:1.15rem;color:var(--mut);margin-top:18px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.note{margin-top:14px;font-size:.9rem;color:var(--mut)}
+.radar{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin-inline:auto;min-width:0}
+.radar svg{width:100%;height:100%;display:block}
+.sweep{transform-origin:200px 200px;animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot{fill:var(--ping);animation:pulse 5s ease-out infinite}
+@keyframes pulse{0%,8%{opacity:0;r:2}14%{opacity:1;r:6}100%{opacity:.35;r:4}}
+.readout{position:absolute;inset-inline-start:50%;bottom:-6px;transform:translateX(-50%);background:var(--deep);color:var(--deep-ink);border-radius:12px;padding:8px 16px;font-family:var(--f-head);font-size:.9rem;white-space:nowrap}
+[dir="rtl"] .readout{transform:translateX(50%)}
+.readout b{color:var(--ping);font-size:1.15rem;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-block:36px}.radar{max-width:340px}}
+/* numbers */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding-block:26px;gap:16px}
+.facts div{min-width:0}
+.facts b{display:block;font-family:var(--f-head);font-size:1.9rem;color:var(--brand);font-variant-numeric:tabular-nums}
+.facts span{color:var(--mut);font-size:.92rem}
+@media(max-width:700px){.facts{grid-template-columns:1fr 1fr}}
+/* sections */
+section.band{padding-block:64px}
+.head{max-width:40em;margin-bottom:32px;display:grid;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.card h3{margin-bottom:6px}
+.card p{color:var(--mut);font-size:.96rem}
+.ico{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin-bottom:12px;font-family:var(--f-head);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{border-top:3px solid var(--brand);padding-top:14px;counter-increment:s;min-width:0}
+.step h3::before{content:counter(s)". ";color:var(--brand)}
+.step p{color:var(--mut);margin-top:6px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.modes{grid-template-columns:1fr}}
+.mode{border-radius:18px;padding:24px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.mode.alt{background:var(--deep);color:var(--deep-ink);border-color:var(--deep)}
+.mode.alt p,.mode.alt li{color:#b9d0d6}
+.mode ul{margin:12px 0 0;padding-inline-start:20px;color:var(--mut)}
+.mode .tag{font-family:var(--f-head);font-size:.8rem;color:var(--ping);font-weight:600}
+/* downloads */
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.dl .card{display:flex;flex-direction:column;gap:12px}
+.dl .card .btn{margin-top:auto}
+.os{font-family:var(--f-head);font-size:.8rem;color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 14px}
+.tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.panel ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;font-family:var(--f-head);font-size:1rem}
+details p{color:var(--mut);padding-bottom:14px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.price .card.main{border:2px solid var(--brand)}
+.price ul{margin:12px 0 0;padding-inline-start:20px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding-block:32px 40px;margin-top:24px;color:var(--mut);font-size:.92rem;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){.sweep,.dot{animation:none}.dot{opacity:.9}html{scroll-behavior:auto}}
+</style>
+<style>main.doc{max-width:760px;margin:0 auto;padding-block:40px}main.doc h2{margin:28px 0 8px}main.doc ul{padding-inline-start:22px;color:var(--mut)}.sep{border:0;border-top:1px solid var(--line);margin:40px 0}</style>
+</head><body><div class="wrap"><main class="doc">
+<p><a href="./">← Mawgood Prof</a></p>
+<section dir="rtl" lang="ar">
+<h1>الدعم</h1>
+<p>أسرع طريقة: من داخل التطبيق افتح <b>الإعدادات ← الدعم</b> واكتب رسالتك. هنرد عليك جوه التطبيق نفسه.</p>
+<h2>مشاكل شائعة</h2><ul>
+<li><b>الحضور مش بيتسجل:</b> اتأكد إن البلوتوث شغال وإن الكود المكتوب صح، وقرّب من موبايل البروفيسور.</li>
+<li><b>الآيفون:</b> البث بيشتغل والتطبيق مفتوح على الشاشة.</li>
+<li><b>مستني النت:</b> الإثبات محفوظ على موبايلك وهيتبعت لوحده لما النت يرجع.</li></ul></section><hr class="sep">
+<section dir="ltr" lang="en">
+<h1>Support</h1>
+<p>The fastest way: open <b>Settings, Support</b> inside the app and write your message. We reply inside the app.</p>
+<h2>Common issues</h2><ul>
+<li><b>Attendance is not recorded:</b> make sure Bluetooth is on, the code is correct, and you are close to the professor's phone.</li>
+<li><b>iPhone:</b> broadcasting works while the app is open on screen.</li>
+<li><b>Waiting for internet:</b> the proof is saved on your phone and is sent automatically when internet returns.</li></ul></section>
+</main></div></body></html>

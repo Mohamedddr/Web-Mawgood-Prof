@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://mohamedddr.github.io/mawgood-prof/sitemap.xml
+Sitemap: https://mohamedddr.github.io/Mawgood-Prof/sitemap.xml
